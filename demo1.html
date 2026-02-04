@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shoes Showcase</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, lightyellow 50%, lightgrey 50%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      padding: 40px;
+    }
+
+    .card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      width: 80%;
+      max-width: 900px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      padding: 20px;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .card img {
+      width: 300px;
+      border-radius: 15px;
+      transition: transform 0.4s;
+    }
+
+    .card:hover img {
+      transform: scale(1.05);
+    }
+
+    .info {
+      flex: 1;
+      padding: 20px;
+    }
+
+    .title {
+      font-size: 26px;
+      font-weight: bold;
+      color: #222;
+    }
+
+    .desc {
+      color: #555;
+      font-size: 15px;
+      margin: 10px 0;
+      line-height: 1.5;
+    }
+
+    .price {
+      color: #ff6600;
+      font-weight: bold;
+      font-size: 20px;
+      margin: 10px 0;
+    }
+
+    .btn {
+      background: #ffcc00;
+      color: #333;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .btn:hover {
+      background: #ffd633;
+      transform: scale(1.05);
+    }
+
+    /* Alternate layout */
+    .card:nth-child(even) {
+      flex-direction: row-reverse;
+      background: #fdfdfd;
+    }
+
+    /* Animation effect when added */
+    .added {
+      animation: pulse 0.6s ease;
+      background: #99e699 !important;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    @media (max-width: 768px) {
+      .card {
+        flex-direction: column;
+        text-align: center;
+      }
+      .card:nth-child(even) {
+        flex-direction: column;
+      }
+      .card img {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nike -->
+  <div class="card">
+    <img src="C:\Users\Dushyant\OneDrive\Desktop\OIP.webp" alt="Nike Shoes">
+    <div class="info">
+      <div class="title">Nike Air Zoom</div>
+      <div class="desc">
+        Lightweight running shoes designed for ultimate comfort and speed.  
+        Breathable upper mesh keeps your feet cool during long runs.
+      </div>
+      <div class="price">₹3,999</div>
+      <button class="btn" onclick="addToCart(this)">Add to Cart</button>
+    </div>
+  </div>
+
+  <!-- Adidas -->
+  <div class="card">
+    <img src=https://m.media-amazon.com/images/I/61MOFI2yehL._SY625_.jpg alt="Adidas Shoes">
+    <div class="info">
+      <div class="title">Adidas UltraBoost</div>
+      <div class="desc">
+        Experience energy return with every step. Perfect for runners and casual wear.  
+        Flexible design adapts to every movement.
+      </div>
+      <div class="price">₹5,499</div>
+      <a herf ="https://www.amazon.in/" target="_blank" class="btn">Add to cart</a>
+    </div>
+  </div>
+
+  <!-- Puma -->
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800" alt="Puma Shoes">
+    <div class="info">
+      <div class="title">Puma StreetFlex</div>
+      <div class="desc">
+        A stylish mix of sport and street fashion.  
+        Durable rubber sole ensures superior grip and comfort.
+      </div>
+      <div class="price">₹4,299</div>
+      <button class="btn" onclick="addToCart(this)">Add to Cart</button>
+    </div>
+  </div>
+
+  <script>
+    function addToCart(button) {
+      button.classList.add('added');
+      button.textContent = "Added ✓";
+      alert('✅ Item added to your cart!');
+      setTimeout(() => {
+        button.classList.remove('added');
+        button.textContent = "Add to Cart";
+      }, 1500);
+    }
+  </script>
+
+</body>
+</html>
